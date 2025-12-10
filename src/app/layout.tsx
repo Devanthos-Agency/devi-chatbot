@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/globals.css";
+import ColorBends from "@/components/ColorBends";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -94,7 +95,20 @@ export default function RootLayout({
                             radial-gradient(ellipse 110% 50% at 80% 30%, rgba(255, 215, 0, 0.08), transparent 40%)
                             `,
                     }}
-                />
+                >
+                    <ColorBends
+                        rotation={40}
+                        speed={0.3}
+                        scale={1.8}
+                        frequency={1.4}
+                        warpStrength={1.15}
+                        mouseInfluence={0.8}
+                        parallax={0.6}
+                        noise={0.08}
+                        transparent
+                        className="hidden md:block"
+                    />
+                </div>
                 {children}
             </body>
         </html>
